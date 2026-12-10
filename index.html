@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#102b2d">
+  <meta name="description" content="Explore ophthalmology timelines, linked eye images and FHIR R4 data quality findings in one local workspace.">
+  <title>Retina Desk | Ophthalmology FHIR</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to patient timeline</a>
+  <header class="topbar">
+    <div class="brand"><i class="brand-mark" aria-hidden="true"></i><div><strong>Retina Desk</strong><small>Ophthalmology FHIR workspace</small></div></div>
+    <div class="top-actions">
+      <button id="import" class="button outline" type="button"><span aria-hidden="true">↑</span> Import bundle</button>
+      <input id="file" type="file" accept=".json,application/json,application/fhir+json" hidden>
+      <button id="validate" class="button primary" type="button" disabled><span aria-hidden="true">✓</span> Run validation</button>
+      <button id="clear-imports" class="button outline" type="button" hidden>Clear imports</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="roster" aria-labelledby="roster-heading">
+      <div class="roster-head"><h2 id="roster-heading">Patient roster</h2><span id="roster-count" class="roster-count"></span></div>
+      <div id="roster-list"></div>
+      <div class="roster-foot">
+        <p><span class="local-dot" aria-hidden="true"></span> <span id="workspace-mode">Local workspace</span></p>
+        <small id="workspace-note">Imported records stay in this browser session.</small>
+        <a href="https://mitre.github.io/fhir-for-research/modules/synthetic-data.html" target="_blank" rel="noreferrer">Synthetic data source <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <main id="workspace" class="workspace" tabindex="-1">
+      <div id="notice" role="status" aria-live="polite" class="notice" hidden></div>
+      <section id="patient" class="patient" aria-label="Selected record" data-enter><p>Loading synthetic patient records…</p></section>
+      <div class="workspace-grid">
+        <section class="panel timeline-panel" aria-labelledby="timeline-title">
+          <div class="panel-head"><div><h2 id="timeline-title">Visit timeline</h2><p id="timeline-caption">Encounters and related resources</p></div></div>
+          <div class="timeline-controls">
+            <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Search the timeline</span><input id="query" type="search" placeholder="Search the timeline"></label>
+            <label><span class="sr-only">Filter timeline by type</span><select id="category"></select></label>
+          </div>
+          <div id="timeline" class="timeline" aria-live="polite"></div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel imaging-panel" aria-labelledby="imaging-title">
+            <div class="panel-head"><div><h2 id="imaging-title">Linked imaging</h2><p id="imaging-caption">Images connected to this record</p></div><div id="image-nav" class="image-nav"></div></div>
+            <div id="imaging"></div>
+          </section>
+          <section id="quality" class="panel quality-panel" tabindex="-1" aria-labelledby="quality-title">
+            <div class="panel-head"><div><h2 id="quality-title">Bundle validation</h2><p>FHIR R4 structure and data quality checks</p></div></div>
+            <div id="quality-content"></div>
+            <input id="standards-file" type="file" accept=".json,application/json" hidden>
+          </section>
+        </div>
+      </div>
+      <footer class="footer"><span>Retina Desk · Portfolio demonstration</span><a href="https://hl7.org/fhir/R4/bundle.html" target="_blank" rel="noreferrer">HL7 FHIR R4 reference ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="inspector" aria-labelledby="dialog-title">
+    <div class="dialog-head"><div><span id="dialog-type" class="eyebrow"></span><h2 id="dialog-title">Resource details</h2></div><button id="close" class="button ghost icon-button" type="button" aria-label="Close details">×</button></div>
+    <div id="detail" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>

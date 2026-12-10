@@ -1,0 +1,7 @@
+.taste-skill/
+node_modules/
+*.log
+playwright-report/
+test-results/
+Retina-Desk.html
+dist/

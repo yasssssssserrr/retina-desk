@@ -1,0 +1,473 @@
+{
+  "fixtures": 3,
+  "checks": 21,
+  "cleanControls": 3,
+  "truePositives": 18,
+  "falsePositives": 0,
+  "falseNegatives": 0,
+  "precision": 1,
+  "recall": 1,
+  "match": "Exact validation rule and Bundle field path.",
+  "scope": "Deterministic seeded-error checks on curated synthetic FHIR examples.",
+  "runs": [
+    {
+      "fixture": "isa",
+      "scenario": "clean",
+      "expected": [],
+      "observed": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "isa",
+      "scenario": "missing-reference",
+      "expected": [
+        {
+          "rule": "missing-reference",
+          "path": "Bundle.entry[2].resource.encounter.reference"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "missing-reference",
+          "severity": "error",
+          "code": "not-found",
+          "path": "Bundle.entry[2].resource.encounter.reference",
+          "message": "Cannot resolve urn:uuid:313d2096-fe6a-4a51-a93b-fafe88ebba45 within this bundle.",
+          "entryIndex": 2,
+          "resource": "Observation/755bb02d-2847-f8d7-c777-2e848d180e53"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "isa",
+      "scenario": "eye-pressure-unit",
+      "expected": [
+        {
+          "rule": "eye-pressure-unit",
+          "path": "Bundle.entry[4].resource.valueQuantity"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "eye-pressure-unit",
+          "severity": "warning",
+          "code": "business-rule",
+          "path": "Bundle.entry[4].resource.valueQuantity",
+          "message": "Add a unit or UCUM code to the eye-pressure measurement.",
+          "entryIndex": 4,
+          "resource": "Observation/06b7159d-f00e-3786-f1d8-3185ca70b445"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "isa",
+      "scenario": "period-order",
+      "expected": [
+        {
+          "rule": "period-order",
+          "path": "Bundle.entry[1].resource.period.end"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "period-order",
+          "severity": "error",
+          "code": "invariant",
+          "path": "Bundle.entry[1].resource.period.end",
+          "message": "The period end precedes its start.",
+          "entryIndex": 1,
+          "resource": "Encounter/8658015b-f257-a071-1b94-b325330cbef3"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "isa",
+      "scenario": "required-field",
+      "expected": [
+        {
+          "rule": "required-field",
+          "path": "Bundle.entry[24].resource.status"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "required-field",
+          "severity": "error",
+          "code": "required",
+          "path": "Bundle.entry[24].resource.status",
+          "message": "Add the required status field to ImagingStudy.",
+          "entryIndex": 24,
+          "resource": "ImagingStudy/cba15d9c-1e3b-e5d2-51ab-9216bf5e10d1"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "isa",
+      "scenario": "image-data",
+      "expected": [
+        {
+          "rule": "image-data",
+          "path": "Bundle.entry[101].resource.content.data"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "image-data",
+          "severity": "error",
+          "code": "invalid",
+          "path": "Bundle.entry[101].resource.content.data",
+          "message": "Embedded image data does not match the declared format.",
+          "entryIndex": 101,
+          "resource": "Media/0b472997-df25-43b7-b2cd-a030cff04fac"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "isa",
+      "scenario": "imaging-patient",
+      "expected": [
+        {
+          "rule": "imaging-patient",
+          "path": "Bundle.entry[101].resource.partOf[0].reference"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "imaging-patient",
+          "severity": "error",
+          "code": "business-rule",
+          "path": "Bundle.entry[101].resource.partOf[0].reference",
+          "message": "This imaging study belongs to a different patient.",
+          "entryIndex": 101,
+          "resource": "Media/0b472997-df25-43b7-b2cd-a030cff04fac"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "clean",
+      "expected": [],
+      "observed": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "missing-reference",
+      "expected": [
+        {
+          "rule": "missing-reference",
+          "path": "Bundle.entry[2].resource.encounter.reference"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "missing-reference",
+          "severity": "error",
+          "code": "not-found",
+          "path": "Bundle.entry[2].resource.encounter.reference",
+          "message": "Cannot resolve urn:uuid:313d2096-fe6a-4a51-a93b-fafe88ebba45 within this bundle.",
+          "entryIndex": 2,
+          "resource": "Observation/bd6062f1-f59e-ac37-fe4f-caca5be9ee7e"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "eye-pressure-unit",
+      "expected": [
+        {
+          "rule": "eye-pressure-unit",
+          "path": "Bundle.entry[4].resource.valueQuantity"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "eye-pressure-unit",
+          "severity": "warning",
+          "code": "business-rule",
+          "path": "Bundle.entry[4].resource.valueQuantity",
+          "message": "Add a unit or UCUM code to the eye-pressure measurement.",
+          "entryIndex": 4,
+          "resource": "Observation/4e42d026-570e-4963-f069-46456b70feba"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "period-order",
+      "expected": [
+        {
+          "rule": "period-order",
+          "path": "Bundle.entry[1].resource.period.end"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "period-order",
+          "severity": "error",
+          "code": "invariant",
+          "path": "Bundle.entry[1].resource.period.end",
+          "message": "The period end precedes its start.",
+          "entryIndex": 1,
+          "resource": "Encounter/6f2470ae-5a67-839a-47e8-f3849fa69cb1"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "required-field",
+      "expected": [
+        {
+          "rule": "required-field",
+          "path": "Bundle.entry[10].resource.status"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "required-field",
+          "severity": "error",
+          "code": "required",
+          "path": "Bundle.entry[10].resource.status",
+          "message": "Add the required status field to ImagingStudy.",
+          "entryIndex": 10,
+          "resource": "ImagingStudy/5bcbe4e8-f098-716c-5dcf-d8b566949ce5"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "image-data",
+      "expected": [
+        {
+          "rule": "image-data",
+          "path": "Bundle.entry[86].resource.content.data"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "image-data",
+          "severity": "error",
+          "code": "invalid",
+          "path": "Bundle.entry[86].resource.content.data",
+          "message": "Embedded image data does not match the declared format.",
+          "entryIndex": 86,
+          "resource": "Media/980c7f98-7f41-44d1-8f4c-2720efef22c0"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "clara",
+      "scenario": "imaging-patient",
+      "expected": [
+        {
+          "rule": "imaging-patient",
+          "path": "Bundle.entry[86].resource.partOf[0].reference"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "imaging-patient",
+          "severity": "error",
+          "code": "business-rule",
+          "path": "Bundle.entry[86].resource.partOf[0].reference",
+          "message": "This imaging study belongs to a different patient.",
+          "entryIndex": 86,
+          "resource": "Media/980c7f98-7f41-44d1-8f4c-2720efef22c0"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "clean",
+      "expected": [],
+      "observed": [],
+      "truePositives": 0,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "missing-reference",
+      "expected": [
+        {
+          "rule": "missing-reference",
+          "path": "Bundle.entry[2].resource.encounter.reference"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "missing-reference",
+          "severity": "error",
+          "code": "not-found",
+          "path": "Bundle.entry[2].resource.encounter.reference",
+          "message": "Cannot resolve urn:uuid:313d2096-fe6a-4a51-a93b-fafe88ebba45 within this bundle.",
+          "entryIndex": 2,
+          "resource": "Observation/c4191bc2-ef4d-e34f-b7bb-d0c328e2229c"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "eye-pressure-unit",
+      "expected": [
+        {
+          "rule": "eye-pressure-unit",
+          "path": "Bundle.entry[4].resource.valueQuantity"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "eye-pressure-unit",
+          "severity": "warning",
+          "code": "business-rule",
+          "path": "Bundle.entry[4].resource.valueQuantity",
+          "message": "Add a unit or UCUM code to the eye-pressure measurement.",
+          "entryIndex": 4,
+          "resource": "Observation/39a2a72e-60a7-abd7-30b4-5a24375141c1"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "period-order",
+      "expected": [
+        {
+          "rule": "period-order",
+          "path": "Bundle.entry[1].resource.period.end"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "period-order",
+          "severity": "error",
+          "code": "invariant",
+          "path": "Bundle.entry[1].resource.period.end",
+          "message": "The period end precedes its start.",
+          "entryIndex": 1,
+          "resource": "Encounter/3180be80-49f4-47e9-f8fc-fb429bd9eb2d"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "required-field",
+      "expected": [
+        {
+          "rule": "required-field",
+          "path": "Bundle.entry[10].resource.status"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "required-field",
+          "severity": "error",
+          "code": "required",
+          "path": "Bundle.entry[10].resource.status",
+          "message": "Add the required status field to ImagingStudy.",
+          "entryIndex": 10,
+          "resource": "ImagingStudy/506c4a2a-938c-9154-2b13-5f4378dbc07e"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "image-data",
+      "expected": [
+        {
+          "rule": "image-data",
+          "path": "Bundle.entry[41].resource.content.data"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "image-data",
+          "severity": "error",
+          "code": "invalid",
+          "path": "Bundle.entry[41].resource.content.data",
+          "message": "Embedded image data does not match the declared format.",
+          "entryIndex": 41,
+          "resource": "Media/3b3e5a58-23aa-4c02-89e6-e1323f50c8d4"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    },
+    {
+      "fixture": "marybelle",
+      "scenario": "imaging-patient",
+      "expected": [
+        {
+          "rule": "imaging-patient",
+          "path": "Bundle.entry[41].resource.partOf[0].reference"
+        }
+      ],
+      "observed": [
+        {
+          "rule": "imaging-patient",
+          "severity": "error",
+          "code": "business-rule",
+          "path": "Bundle.entry[41].resource.partOf[0].reference",
+          "message": "This imaging study belongs to a different patient.",
+          "entryIndex": 41,
+          "resource": "Media/3b3e5a58-23aa-4c02-89e6-e1323f50c8d4"
+        }
+      ],
+      "truePositives": 1,
+      "falsePositives": 0,
+      "falseNegatives": 0
+    }
+  ]
+}

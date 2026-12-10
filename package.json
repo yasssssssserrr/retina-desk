@@ -1,0 +1,23 @@
+{
+  "name": "retina-desk",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "pretest:e2e": "node scripts/build.mjs dist/Retina-Desk.html && npm run build:demo",
+    "test:e2e": "playwright test",
+    "evaluate": "node scripts/evaluate.mjs",
+    "validate:fhir": "node scripts/validate-standards.mjs",
+    "build": "node scripts/build.mjs",
+    "build:demo": "node scripts/build.mjs dist/demo/index.html --demo-only"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}
